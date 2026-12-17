@@ -21,3 +21,5 @@ Acceptance criteria:
 - On that pull request, `/kiro fix` in a review conversation or `/kiro all` in a comment push new commits.
 
 If the CI fails on a pull request that Kiro Web opened, the Kiro CLI workflow of this repository tries to fix it too, like any other pull request from the repository.
+
+In this repository: [issue #7](https://github.com/alazaroc/kiro-agent-github-actions/issues/7) and [PR #8](https://github.com/alazaroc/kiro-agent-github-actions/pull/8).

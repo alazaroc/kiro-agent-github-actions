@@ -19,3 +19,5 @@ gh pr create --fill
 3. The CI runs again and passes.
 
 If a fix does not make the CI pass, the workflow tries once more. After two `Kiro-CI-fix:` commits on the branch it stops and comments that a person has to look at it.
+
+In this repository: [PR #6](https://github.com/alazaroc/kiro-agent-github-actions/pull/6).

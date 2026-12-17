@@ -23,3 +23,5 @@ Acceptance criteria:
 4. The **CI/CD Pipeline** checks running on that pull request without approval.
 
 Then add the label again while the pull request is open: the workflow replies that the pull request is still open and Kiro does not run.
+
+In this repository: [issue #4](https://github.com/alazaroc/kiro-agent-github-actions/issues/4) and [PR #5](https://github.com/alazaroc/kiro-agent-github-actions/pull/5).

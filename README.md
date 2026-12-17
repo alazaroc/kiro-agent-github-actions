@@ -120,6 +120,22 @@ The [`examples/`](examples/) folder has the issues and comments I use to test th
 | [4. A refused change](examples/04-blocked-path.md) | The publish job rejects a patch that touches `.github/` |
 | [5. Kiro Web](examples/05-kiro-web.md) | The same kind of task with the `kiro` label and no workflow |
 
+## Real runs in this repository
+
+These are the runs behind the examples, so you can open each issue, pull request and Actions run:
+
+| Example | Result | Time | Kiro credits |
+|---|---|---|---|
+| [Issue #4](https://github.com/alazaroc/kiro-agent-github-actions/issues/4) labeled `agent-cli` | [PR #5](https://github.com/alazaroc/kiro-agent-github-actions/pull/5) with the change and a test, CI green | 1 min 10 s | 0.22 |
+| Label added again while PR #5 is open | A comment, Kiro does not run | 16 s | 0 |
+| `/agent-cli` comment on [PR #5](https://github.com/alazaroc/kiro-agent-github-actions/pull/5) | One new commit on the branch, CI green | 51 s | 0.16 |
+| A broken test on [PR #6](https://github.com/alazaroc/kiro-agent-github-actions/pull/6) | `Kiro-CI-fix: attempt 1`, CI green again | 43 s | 0.16 |
+| `/agent-cli` asks to edit `.github/workflows/ci.yml` on PR #6 | Kiro refuses, no change | | 0.13 |
+| `/agent-cli` asks for a symbolic link on PR #6 | Kiro creates it, **Publish** rejects the patch, nothing pushed | | 0.13 |
+| [Issue #7](https://github.com/alazaroc/kiro-agent-github-actions/issues/7) labeled `kiro` (Kiro Web) | [PR #8](https://github.com/alazaroc/kiro-agent-github-actions/pull/8), then a commit after `/kiro all` | about 45 s | |
+
+Times are the duration of the Kiro run in Actions, or the time to the pull request for Kiro Web.
+
 ## What it does not protect
 
 - **The agent job runs your branch's code and holds the Kiro API key.** Anyone who can push a branch to the repository can reach that key. Pull requests from forks are ignored.
