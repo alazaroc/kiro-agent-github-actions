@@ -26,6 +26,8 @@
 
 Every run leaves a comment on GitHub with the result and the Kiro credits it used, and can send a Telegram message. The workflow never merges: you review the diff and merge.
 
+<p align="center"><img src="docs/telegram-pr-opened.webp" alt="Telegram message: pull request opened from issue #4, 2 files changed, 0.22 Kiro credits" width="460"></p>
+
 ## How it works
 
 ```mermaid
@@ -133,6 +135,8 @@ These are the runs behind the examples, so you can open each issue, pull request
 | `/agent-cli` asks to edit `.github/workflows/ci.yml` on PR #6 | Kiro refuses, no change | | 0.13 |
 | `/agent-cli` asks for a symbolic link on PR #6 | Kiro creates it, **Publish** rejects the patch, nothing pushed | | 0.13 |
 | [Issue #7](https://github.com/alazaroc/kiro-agent-github-actions/issues/7) labeled `kiro` (Kiro Web) | [PR #8](https://github.com/alazaroc/kiro-agent-github-actions/pull/8), then a commit after `/kiro all` | about 45 s | |
+
+The issues and pull requests are closed without merging, and their branches deleted, so the repository stays clean. Each page keeps the conversation and the diff.
 
 Times are the duration of the Kiro run in Actions, or the time to the pull request for Kiro Web.
 
