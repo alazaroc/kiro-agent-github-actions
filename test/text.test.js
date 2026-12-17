@@ -21,3 +21,7 @@ test('formatDuration formats hours from one hour', () => {
   assert.equal(formatDuration(3600), '1:00:00');
   assert.equal(formatDuration(3725), '1:02:05');
 });
+
+test('formatDuration throws RangeError for negative input', () => {
+  assert.throws(() => formatDuration(-5), RangeError);
+});
