@@ -442,7 +442,7 @@ jobs:
           text="${head} · ${GITHUB_REPOSITORY#*/}
           #${REPORT} ${TITLE:-$TARGET}
           ${msg}"
-          curl -sS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+          curl -fsS -o /dev/null "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
             --data-urlencode "text=${text}" || echo "::warning::The Telegram notification failed"
 
