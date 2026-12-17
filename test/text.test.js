@@ -11,6 +11,12 @@ test('truncate keeps short text and cuts long text', () => {
   assert.equal(truncate('a longer sentence', 9), 'a longer…');
 });
 
+test('truncate accepts a custom suffix', () => {
+  const result = truncate('a longer sentence', 10, '...');
+  assert.equal(result, 'a longe...');
+  assert.equal(result.length, 10);
+});
+
 test('formatDuration formats minutes and seconds', () => {
   assert.equal(formatDuration(0), '0:00');
   assert.equal(formatDuration(75), '1:15');
