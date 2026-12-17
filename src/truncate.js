@@ -1,5 +1,6 @@
 /**
- * Shortens text to at most `max` characters, ending with a suffix when cut.
+ * Shortens text to at most `max` characters, ending with a suffix when cut
+ * (for example truncate("a longer sentence", 10, "...") -> "a longe...").
  * @param {string} text
  * @param {number} max
  * @param {string} [suffix] Appended when the text is cut. Defaults to an ellipsis.
