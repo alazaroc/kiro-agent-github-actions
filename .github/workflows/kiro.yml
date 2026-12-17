@@ -1,0 +1,34 @@
+# Entry point of this repository. In your own repository, copy this file and change
+# `uses:` to alazaroc/kiro-agent-github-actions/.github/workflows/kiro-agent.yml@<tag or commit>.
+name: Kiro
+
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+  workflow_run:
+    workflows: ["CI/CD Pipeline"] # the exact `name:` of your CI workflow
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  kiro:
+    uses: ./.github/workflows/kiro-agent.yml
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+      pull-requests: write
+      packages: read
+    with:
+      node-version: "26"
+      install-command: npm ci
+      commit-name: alazaroc
+      commit-email: alcalex@gmail.com
+    secrets:
+      KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+      KIRO_GH_TOKEN: ${{ secrets.KIRO_GH_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
