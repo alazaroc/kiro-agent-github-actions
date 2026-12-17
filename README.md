@@ -73,7 +73,7 @@ permissions: {}
 
 jobs:
   kiro:
-    uses: alazaroc/kiro-agent-github-actions/.github/workflows/kiro-agent.yml@<tag or commit>
+    uses: alazaroc/kiro-agent-github-actions/.github/workflows/kiro-agent.yml@206b728ed7dc5e7a764bd49c405a0c401013c492 # v1.0.0
     permissions:
       contents: read
       actions: read
